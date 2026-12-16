@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PG Digital Academy | Master Digital Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg-main: #e8eef7;
+      --bg-surface: #eef3fb;
+      --text-primary: #1a2138;
+      --text-secondary: #5c6784;
+      --accent-primary: #635bff;
+      --accent-secondary: #a855f7;
+      --accent-cyan: #06b6d4;
+      --shadow-light: #ffffff;
+      --shadow-dark: #c4cfe0;
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    body.dark-mode {
+      --bg-main: #161925;
+      --bg-surface: #1d2130;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --shadow-light: #262b3d;
+      --shadow-dark: #0e1018;
+      --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Neomorphic Glass Bubbles (Inspired by Reference UI) */
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(99,91,255,0.12));
+      box-shadow: 12px 12px 28px var(--shadow-dark), -12px -12px 28px var(--shadow-light), inset 4px 4px 12px rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      animation: floatBubble 12s infinite ease-in-out alternate;
+    }
+
+    body.dark-mode .bubble {
+      background: linear-gradient(135deg, rgba(99,91,255,0.18), rgba(168,85,247,0.08));
+      box-shadow: 12px 12px 28px var(--shadow-dark), -12px -12px 28px var(--shadow-light), inset 2px 2px 8px rgba(255,255,255,0.08);
+    }
+
+    .b1 { width: 220px; height: 220px; top: -40px; left: -50px; animation-delay: 0s; }
+    .b2 { width: 160px; height: 160px; top: 35%; right: -40px; animation-delay: 2s; }
+    .b3 { width: 120px; height: 120px; bottom: 10%; left: 6%; animation-delay: 4s; }
+    .b4 { width: 90px; height: 90px; top: 18%; right: 20%; animation-delay: 1s; }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      100% { transform: translateY(-28px) rotate(12deg) scale(1.06); }
+    }
+
+    /* Core Neomorphism Utilities */
+    .neo-raised {
+      background: var(--bg-surface);
+      border-radius: 26px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 10px 10px 22px var(--shadow-dark), -10px -10px 22px var(--shadow-light);
+    }
+
+    .neo-inset {
+      background: var(--bg-main);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+    }
+
+    .neo-pill {
+      background: var(--bg-surface);
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+    }
+
+    .neo-btn {
+      cursor: pointer;
+      border: none;
+      outline: none;
+      font-weight: 700;
+      border-radius: 16px;
+      padding: 12px 22px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .neo-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .neo-btn:active {
+      transform: scale(0.97);
+      box-shadow: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      border: none;
+      box-shadow: 6px 8px 20px rgba(99, 91, 255, 0.35), -4px -4px 12px var(--shadow-light);
+    }
+
+    .btn-gradient:hover {
+      filter: brightness(1.07);
+      transform: translateY(-3px) scale(1.01);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Pill Navbar */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 4px 4px 10px var(--shadow-dark);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Hero Banner Pill */
+    .hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-pill-title {
+      display: inline-block;
+      padding: 16px 38px;
+      margin-bottom: 16px;
+    }
+
+    .hero-pill-title h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 65%, var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 500;
+      max-width: 650px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .tag-chip.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+    }
+
+    /* Course Grid & 16:9 Cards */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 0 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 28px;
+      padding-bottom: 60px;
+    }
+
+    .course-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: cardPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px) scale(1.015);
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .cover-wrap img {
+      transform: scale(1.06);
+    }
+
+    .course-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .price-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .price-old {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    /* Inline Coupon Input Right Above Buy Button */
+    .coupon-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .coupon-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    .coupon-msg {
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 35, 0.55);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      padding: 26px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: modalBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalBounce {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .neo-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .qr-preview {
+      width: 210px;
+      height: 210px;
+      margin: 10px auto;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .loader-spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--shadow-dark);
+      border-top-color: var(--accent-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .navbar { padding: 10px 14px; }
+      .brand span { font-size: 1rem; }
+      .courses-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Neomorphic Floating Bubbles -->
+  <div class="bg-bubbles">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <nav class="navbar neo-pill">
+        <div class="brand">
+          <div class="brand-badge" id="brandLogo">PG</div>
+          <span id="storeTitle">PG Digital Academy</span>
+        </div>
+        <div class="nav-actions">
+          <button class="neo-btn" onclick="toggleTheme()" id="themeBtn" title="Switch Theme">🌙</button>
+          <button class="neo-btn" onclick="openMyCourses()" id="myCoursesBtn" style="display:none;">My Courses</button>
+          <button class="neo-btn btn-gradient" onclick="openAuthModal()" id="authBtn">Login / Sign Up</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-pill-title neo-pill">
+      <h1 id="heroHeading">PG Digital Academy</h1>
+    </div>
+    <p class="hero-sub" id="heroSubtext">
+      Soft • Clean • Practical Skills — Website Building, Meta Ads & YouTube Growth Masterclasses
+    </p>
+    <div class="hero-tags" id="categoryBar">
+      <div class="tag-chip neo-pill active" onclick="filterCategory('ALL', this)">All Courses</div>
+    </div>
+  </section>
+
+  <!-- Courses Grid -->
+  <main class="container">
+    <div id="loader" class="loader-spinner"></div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </main>
+    <!-- Razorpay Compliance Footer -->
+  <footer class="container" style="padding: 20px 20px 50px; position: relative; z-index: 2;">
+    <div class="neo-raised" style="padding: 24px; text-align: center;">
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+        <button class="neo-btn" style="padding: 8px 16px; font-size: 0.84rem;" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        <button class="neo-btn" style="padding: 8px 16px; font-size: 0.84rem;" onclick="openLegalModal('terms')">Terms & Conditions</button>
+        <button class="neo-btn" style="padding: 8px 16px; font-size: 0.84rem;" onclick="openLegalModal('refund')">Refund & Cancellation Policy</button>
+        <button class="neo-btn" style="padding: 8px 16px; font-size: 0.84rem;" onclick="openLegalModal('contact')">Contact Us</button>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-secondary);">
+        © 2026 PG Digital Academy. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Legal Policy Popup Modal -->
+  <div class="modal-backdrop" id="legalModal">
+    <div class="modal-box neo-raised" style="max-width: 620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="legalTitle" style="font-weight:800; font-size:1.25rem;">Policy</h2>
+        <button class="neo-btn" style="padding:6px 12px;" onclick="closeModal('legalModal')">✕</button>
+      </div>
+      <div id="legalContent" class="neo-inset" style="padding:18px; font-size:0.9rem; line-height:1.65; color:var(--text-primary); max-height:65vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Sign In / Sign Up) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box neo-raised">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h2 id="authHeading" style="font-weight:800;">Student Login</h2>
+        <button class="neo-btn" style="padding:6px 12px;" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <div class="pay-tabs">
+        <button class="neo-btn btn-gradient" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="neo-btn" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="signupNameGroup" class="field-group" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="authName" class="neo-input neo-inset" placeholder="Enter your full name" />
+      </div>
+
+      <div id="signupPhoneGroup" class="field-group" style="display:none;">
+        <label>Phone Number</label>
+        <input type="tel" id="authPhone" class="neo-input neo-inset" placeholder="10-digit mobile number" />
+      </div>
+
+      <div class="field-group">
+        <label id="authIdLabel">Email or Phone Number</label>
+        <input type="text" id="authIdentifier" class="neo-input neo-inset" placeholder="you@gmail.com or 9876543210" />
+      </div>
+
+      <div class="field-group">
+        <label>Password</label>
+        <input type="password" id="authPassword" class="neo-input neo-inset" placeholder="Enter password" />
+      </div>
+
+      <p id="authError" style="color:var(--danger); font-size:0.82rem; font-weight:700; margin-bottom:10px;"></p>
+      <button class="neo-btn btn-gradient" style="width:100%;" onclick="submitAuth()" id="authSubmitBtn">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Dual Payment Toggle: Razorpay & Business UPI QR) -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box neo-raised">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 style="font-weight:800;">Complete Enrollment</h2>
+        <button class="neo-btn" style="padding:6px 12px;" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+
+      <div class="neo-inset" style="padding:14px; margin-bottom:16px;">
+        <div style="font-weight:800; font-size:1.05rem;" id="chkCourseName">Course Name</div>
+        <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--text-secondary); font-size:0.85rem;">Payable Amount:</span>
+          <span style="font-size:1.35rem; font-weight:800; color:var(--accent-primary);" id="chkFinalPrice">₹0</span>
+        </div>
+        <div id="chkCouponBadge" style="font-size:0.78rem; color:var(--success); font-weight:700; margin-top:4px;"></div>
+      </div>
+
+      <!-- Payment Method Switcher (Controlled by Admin Toggles) -->
+      <div class="pay-tabs" id="payMethodTabs">
+        <button class="neo-btn btn-gradient" id="btnMethodRazorpay" onclick="selectPayMethod('razorpay')">💳 Razorpay / Card</button>
+        <button class="neo-btn" id="btnMethodQR" onclick="selectPayMethod('qr')">📱 Business UPI QR</button>
+      </div>
+
+      <!-- Razorpay Section -->
+      <div id="razorpaySection" style="display:none; text-align:center; padding:10px 0;">
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+          Instant verification via UPI, Cards, NetBanking & Wallets. Course link unlocks immediately after payment!
+        </p>
+        <button class="neo-btn btn-gradient" style="width:100%; padding:14px;" onclick="startRazorpayPayment()">
+          Pay Now & Unlock Course
+        </button>
+      </div>
+
+      <!-- Business UPI QR Section -->
+      <div id="qrSection" style="display:none; text-align:center;">
+        <p style="font-size:0.84rem; color:var(--text-secondary);">Scan QR using GPay, PhonePe, Paytm or any UPI App</p>
+        <div class="qr-preview neo-inset">
+          <img id="businessQrImg" src="" alt="UPI QR Code" />
+        </div>
+        <p style="font-weight:800; font-size:0.95rem; margin-bottom:12px;" id="upiIdDisplay"></p>
+
+        <div class="field-group" style="text-align:left;">
+          <label>Enter 12-Digit UPI Reference / UTR Number</label>
+          <input type="text" id="utrInput" class="neo-input neo-inset" placeholder="e.g. 412345678901" maxlength="20" />
+        </div>
+
+        <button class="neo-btn btn-gradient" style="width:100%; padding:14px;" onclick="submitUtrPayment()" id="utrSubmitBtn">
+          Submit UTR & Confirm Order
+        </button>
+      </div>
+
+      <p id="noPayMsg" style="display:none; color:var(--danger); text-align:center; font-weight:700; padding:16px;">
+        Payments are temporarily paused by Admin. Please try again later.
+      </p>
+    </div>
+  </div>
+
+  <!-- My Courses Modal -->
+  <div class="modal-backdrop" id="myCoursesModal">
+    <div class="modal-box neo-raised" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="font-weight:800;">My Purchased Courses</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="neo-btn" style="padding:6px 12px; color:var(--danger);" onclick="logoutUser()">Logout</button>
+          <button class="neo-btn" style="padding:6px 12px;" onclick="closeModal('myCoursesModal')">✕</button>
+        </div>
+      </div>
+      <div id="myCoursesList" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZmkDIGcnEPnEKywmloknqT3pVxa1c7zv4r1uPue3u8d9VaabH43lOL0fQqsZCVkFicw/exec";
+
+    let appData = {
+      settings: {},
+      courses: [],
+      coupons: []
+    };
+
+    let currentUser = JSON.parse(localStorage.getItem("pg_user") || "null");
+    let authMode = "login";
+    let appliedCoupons = {}; // { courseId: { code, discountPercent, finalPrice } }
+    let activeCheckout = null; // { course, finalPrice, couponCode }
+    let selectedCategory = "ALL";
+
+    // Initialize Store
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("pg_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+      updateAuthUI();
+      fetchStoreData();
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("pg_theme", isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    }
+
+    async function fetchStoreData() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getStoreData`);
+        const json = await res.json();
+        if (json.status === "success") {
+          appData = json.data;
+          applyAdminTheme(appData.settings);
+          renderCategories();
+          renderCourses();
+        }
+      } catch (err) {
+        console.error("Store load error:", err);
+      } finally {
+        document.getElementById("loader").style.display = "none";
+      }
+    }
+
+    // Apply Full Dynamic Colors & Branding Controlled from Admin Panel
+    function applyAdminTheme(s) {
+      if (!s) return;
+      const root = document.documentElement.style;
+      if (s.accentPrimary) root.setProperty("--accent-primary", s.accentPrimary);
+      if (s.accentSecondary) root.setProperty("--accent-secondary", s.accentSecondary);
+      if (s.bgLight && !document.body.classList.contains("dark-mode")) {
+        root.setProperty("--bg-main", s.bgLight);
+      }
+      if (s.cardLight && !document.body.classList.contains("dark-mode")) {
+        root.setProperty("--bg-surface", s.cardLight);
+      }
+      if (s.textLight && !document.body.classList.contains("dark-mode")) {
+        root.setProperty("--text-primary", s.textLight);
+      }
+      if (s.storeName) {
+        document.getElementById("storeTitle").textContent = s.storeName;
+        document.getElementById("heroHeading").textContent = s.storeName;
+        document.title = s.storeName;
+        const initials = s.storeName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        document.getElementById("brandLogo").textContent = initials || "PG";
+      }
+      if (s.heroSubtitle) {
+        document.getElementById("heroSubtext").textContent = s.heroSubtitle;
+      }
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["ALL", ...new Set(appData.courses.map(c => c.category).filter(Boolean))];
+      bar.innerHTML = cats.map(cat => `
+        <div class="tag-chip neo-pill ${selectedCategory === cat ? 'active' : ''}" onclick="filterCategory('${cat}', this)">
+          ${cat === "ALL" ? "All Courses" : cat}
+        </div>
+      `).join("");
+    }
+
+    function filterCategory(cat, el) {
+      selectedCategory = cat;
+      document.querySelectorAll(".tag-chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      const list = selectedCategory === "ALL"
+        ? appData.courses
+        : appData.courses.filter(c => c.category === selectedCategory);
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:40px;">No courses published yet.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((c, idx) => {
+        const applied = appliedCoupons[c.id];
+        const displayPrice = applied ? applied.finalPrice : Number(c.price);
+        const oldPrice = applied ? Number(c.price) : (Number(c.mrp) > Number(c.price) ? Number(c.mrp) : null);
+
+        return `
+          <div class="course-card neo-raised" style="animation-delay:${idx * 0.08}s;">
+            <div class="cover-wrap">
+              <img src="${c.coverUrl || 'https://placehold.co/1280x720/635bff/ffffff?text=PG+Digital+Academy'}" alt="${c.title}" loading="lazy" />
+            </div>
+
+            <div class="course-title">${c.title}</div>
+
+            <div class="price-row neo-inset">
+              <div>
+                <span class="price-main" id="price_${c.id}">₹${displayPrice}</span>
+                ${oldPrice ? `<span class="price-old">₹${oldPrice}</span>` : ""}
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--accent-secondary);">${c.category || 'Course'}</span>
+            </div>
+
+            <!-- Coupon Box Right Above Buy Button -->
+            <div class="coupon-box">
+              <input type="text" id="couponInput_${c.id}" class="coupon-input neo-inset" placeholder="COUPON CODE" value="${applied ? applied.code : ''}" />
+              <button class="neo-btn" style="padding:10px 16px; font-size:0.82rem;" onclick="applyCoupon('${c.id}')">Apply</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg_${c.id}" style="color:${applied ? 'var(--success)' : 'var(--text-secondary)'};">
+              ${applied ? `✓ ${applied.code} applied (${applied.discountPercent}% OFF)` : ''}
+            </div>
+
+            <button class="neo-btn btn-gradient" style="width:100%; padding:14px; font-size:1rem;" onclick="initiateBuy('${c.id}')">
+              Buy Now
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyCoupon(courseId) {
+      const course = appData.courses.find(c => String(c.id) === String(courseId));
+      if (!course) return;
+
+      const inputVal = document.getElementById(`couponInput_${courseId}`).value.trim().toUpperCase();
+      const msgEl = document.getElementById(`couponMsg_${courseId}`);
+
+      if (!inputVal) {
+        delete appliedCoupons[courseId];
+        renderCourses();
+        return;
+      }
+
+      const found = appData.coupons.find(cp =>
+        cp.code.toUpperCase() === inputVal &&
+        String(cp.active).toUpperCase() === "TRUE" &&
+        (cp.courseId === "ALL" || String(cp.courseId) === String(courseId))
+      );
+
+      if (!found) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "✕ Invalid or expired coupon code";
+        delete appliedCoupons[courseId];
+        return;
+      }
+
+      const pct = Number(found.discountPercent) || 0;
+      const basePrice = Number(course.price);
+      const finalPrice = Math.max(0, Math.round(basePrice - (basePrice * pct / 100)));
+
+      appliedCoupons[courseId] = {
+        code: found.code.toUpperCase(),
+        discountPercent: pct,
+        finalPrice
+      };
+      renderCourses();
+    }
+
+    // Auth System
+    function updateAuthUI() {
+      const authBtn = document.getElementById("authBtn");
+      const myBtn = document.getElementById("myCoursesBtn");
+      if (currentUser) {
+        authBtn.textContent = currentUser.name.split(" ")[0];
+        authBtn.onclick = openMyCourses;
+        myBtn.style.display = "inline-block";
+      } else {
+        authBtn.textContent = "Login / Sign Up";
+        authBtn.onclick = openAuthModal;
+        myBtn.style.display = "none";
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById("authError").textContent = "";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("authError").textContent = "";
+      if (mode === "signup") {
+        document.getElementById("authHeading").textContent = "Create Student Account";
+        document.getElementById("signupNameGroup").style.display = "block";
+        document.getElementById("signupPhoneGroup").style.display = "block";
+        document.getElementById("authIdLabel").textContent = "Email Address";
+        document.getElementById("authSubmitBtn").textContent = "Create Account";
+        document.getElementById("tabSignup").classList.add("btn-gradient");
+        document.getElementById("tabLogin").classList.remove("btn-gradient");
+      } else {
+        document.getElementById("authHeading").textContent = "Student Login";
+        document.getElementById("signupNameGroup").style.display = "none";
+        document.getElementById("signupPhoneGroup").style.display = "none";
+        document.getElementById("authIdLabel").textContent = "Email or Phone Number";
+        document.getElementById("authSubmitBtn").textContent = "Sign In";
+        document.getElementById("tabLogin").classList.add("btn-gradient");
+        document.getElementById("tabSignup").classList.remove("btn-gradient");
+      }
+    }
+
+    async function submitAuth() {
+      const errEl = document.getElementById("authError");
+      const btn = document.getElementById("authSubmitBtn");
+      const identifier = document.getElementById("authIdentifier").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+      const name = document.getElementById("authName").value.trim();
+      const phone = document.getElementById("authPhone").value.trim();
+
+      if (!identifier || !password) {
+        errEl.textContent = "Please fill all required fields.";
+        return;
+      }
+      if (authMode === "signup" && (!name || !phone)) {
+        errEl.textContent = "Name and phone number are required.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Please wait...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: authMode === "signup" ? "userSignup" : "userLogin",
+            name,
+            phone,
+            email: identifier,
+            identifier,
+            password
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          currentUser = json.user;
+          localStorage.setItem("pg_user", JSON.stringify(currentUser));
+          updateAuthUI();
+          closeModal("authModal");
+          if (activeCheckout) openCheckoutModal();
+        } else {
+          errEl.textContent = json.message || "Authentication failed.";
+        }
+      } catch (e) {
+        errEl.textContent = "Network error. Check Apps Script URL.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authMode === "signup" ? "Create Account" : "Sign In";
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem("pg_user");
+      updateAuthUI();
+      closeModal("myCoursesModal");
+    }
+
+    // Checkout Flow
+    function initiateBuy(courseId) {
+      const course = appData.courses.find(c => String(c.id) === String(courseId));
+      if (!course) return;
+
+      const applied = appliedCoupons[courseId];
+      activeCheckout = {
+        course,
+        finalPrice: applied ? applied.finalPrice : Number(course.price),
+        couponCode: applied ? applied.code : ""
+      };
+
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      const { course, finalPrice, couponCode } = activeCheckout;
+      document.getElementById("chkCourseName").textContent = course.title;
+      document.getElementById("chkFinalPrice").textContent = `₹${finalPrice}`;
+      document.getElementById("chkCouponBadge").textContent = couponCode ? `Coupon Applied: ${couponCode}` : "";
+
+      const s = appData.settings || {};
+      const razorOn = String(s.razorpayEnabled).toUpperCase() === "TRUE";
+      const qrOn = String(s.qrEnabled).toUpperCase() === "TRUE";
+
+      const btnRzp = document.getElementById("btnMethodRazorpay");
+      const btnQr = document.getElementById("btnMethodQR");
+
+      btnRzp.style.display = razorOn ? "block" : "none";
+      btnQr.style.display = qrOn ? "block" : "none";
+
+      if (s.qrImageUrl) document.getElementById("businessQrImg").src = s.qrImageUrl;
+      document.getElementById("upiIdDisplay").textContent = s.upiId ? `UPI ID: ${s.upiId}` : "";
+
+      if (!razorOn && !qrOn) {
+        document.getElementById("razorpaySection").style.display = "none";
+        document.getElementById("qrSection").style.display = "none";
+        document.getElementById("noPayMsg").style.display = "block";
+      } else {
+        document.getElementById("noPayMsg").style.display = "none";
+        if (razorOn) selectPayMethod("razorpay");
+        else selectPayMethod("qr");
+      }
+
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function selectPayMethod(method) {
+      const rzpSec = document.getElementById("razorpaySection");
+      const qrSec = document.getElementById("qrSection");
+      const btnRzp = document.getElementById("btnMethodRazorpay");
+      const btnQr = document.getElementById("btnMethodQR");
+
+      if (method === "razorpay") {
+        rzpSec.style.display = "block";
+        qrSec.style.display = "none";
+        btnRzp.classList.add("btn-gradient");
+        btnQr.classList.remove("btn-gradient");
+      } else {
+        rzpSec.style.display = "none";
+        qrSec.style.display = "block";
+        btnQr.classList.add("btn-gradient");
+        btnRzp.classList.remove("btn-gradient");
+      }
+    }
+
+    // Razorpay Payment Handler
+    function startRazorpayPayment() {
+      const s = appData.settings || {};
+      if (!s.razorpayKeyId) {
+        alert("Razorpay Key ID not configured by Admin.");
+        return;
+      }
+
+      const options = {
+        key: s.razorpayKeyId,
+        amount: activeCheckout.finalPrice * 100,
+        currency: "INR",
+        name: s.storeName || "PG Digital Academy",
+        description: activeCheckout.course.title,
+        prefill: {
+          name: currentUser.name,
+          email: currentUser.email,
+          contact: currentUser.phone
+        },
+        handler: async function (response) {
+          await recordOrder("RAZORPAY", response.razorpay_payment_id, "APPROVED");
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    // Business UPI QR + UTR Submission
+    async function submitUtrPayment() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 8) {
+        alert("Please enter a valid 12-digit UPI UTR / Reference number.");
+        return;
+      }
+      const btn = document.getElementById("utrSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const autoApprove = String(appData.settings?.autoApproveUtr).toUpperCase() === "TRUE";
+      await recordOrder("UPI_QR", utr, autoApprove ? "APPROVED" : "PENDING");
+
+      btn.disabled = false;
+      btn.textContent = "Submit UTR & Confirm Order";
+      document.getElementById("utrInput").value = "";
+    }
+
+    async function recordOrder(method, txnId, status) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "createOrder",
+            userId: currentUser.id,
+            userName: currentUser.name,
+            userEmail: currentUser.email,
+            userPhone: currentUser.phone,
+            courseId: activeCheckout.course.id,
+            courseTitle: activeCheckout.course.title,
+            amount: activeCheckout.finalPrice,
+            couponCode: activeCheckout.couponCode,
+            paymentMethod: method,
+            transactionId: txnId,
+            status
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          closeModal("checkoutModal");
+          openMyCourses();
+        } else {
+          alert(json.message || "Order failed.");
+        }
+      } catch (e) {
+        alert("Error saving order.");
+      }
+    }
+
+    // Fetch Unlocked Courses Securely from Backend
+    async function openMyCourses() {
+      if (!currentUser) return openAuthModal();
+      const modal = document.getElementById("myCoursesModal");
+      const listEl = document.getElementById("myCoursesList");
+      listEl.innerHTML = `<div class="loader-spinner"></div>`;
+      modal.classList.add("open");
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getUserCourses&userEmail=${encodeURIComponent(currentUser.email)}`);
+        const json = await res.json();
+        if (json.status === "success" && json.orders.length) {
+          listEl.innerHTML = json.orders.map(o => `
+            <div class="neo-inset" style="padding:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:800; font-size:1rem;">${o.courseTitle}</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+                  Paid: ₹${o.amount} • ID: ${o.transactionId}
+                </div>
+              </div>
+              ${o.status === "APPROVED"
+                ? `<a href="${o.courseLink}" target="_blank" class="neo-btn btn-gradient" style="text-decoration:none; font-size:0.85rem;">Access Course ↗</a>`
+                : `<span style="font-size:0.8rem; font-weight:800; color:#f59e0b; padding:6px 12px;" class="neo-pill">⏳ Verifying UTR</span>`
+              }
+            </div>
+          `).join("");
+        } else {
+          listEl.innerHTML = `<p style="text-align:center; color:var(--text-secondary); padding:20px;">You haven't enrolled in any course yet.</p>`;
+        }
+      } catch (e) {
+        listEl.innerHTML = `<p style="color:var(--danger); text-align:center;">Failed to load courses.</p>`;
+      }
+    }
+        // Razorpay Compliance Policies Content
+    const LEGAL_PAGES = {
+      privacy: {
+        title: "Privacy Policy",
+        body: `
+          <p><strong>Effective Date:</strong> December 2026</p><br>
+          <p><strong>PG Digital Academy</strong> respects your privacy and is committed to protecting your personal information. When you register or purchase a digital course on our platform, we collect basic details such as your Name, Email Address, Phone Number, and Payment Transaction ID.</p><br>
+          <p><strong>How We Use Your Information:</strong></p>
+          <ul style="margin-left:18px; margin-top:6px;">
+            <li>To create your student account and deliver instant access to purchased courses.</li>
+            <li>To verify payments and send order confirmations or support updates.</li>
+            <li>We never sell, rent, or trade your personal data with third parties.</li>
+          </ul><br>
+          <p><strong>Payment Security:</strong> Online card/UPI payments are processed securely via trusted payment gateways (such as Razorpay). We do not store your card details or UPI PIN on our servers.</p>
+        `
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: `
+          <p>By accessing and purchasing from <strong>PG Digital Academy</strong>, you agree to the following terms:</p><br>
+          <ul style="margin-left:18px;">
+            <li><strong>License:</strong> All video courses, prompts, templates, and digital resources are for personal, single-user educational use only.</li>
+            <li><strong>No Piracy:</strong> Reselling, sharing login credentials, or redistributing our course links publicly is strictly prohibited and will result in permanent account termination without refund.</li>
+            <li><strong>Pricing:</strong> Course prices and promotional coupon discounts are subject to change at any time without prior notice.</li>
+          </ul>
+        `
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        body: `
+          <p><strong>Digital Products Policy:</strong></p><br>
+          <p>Since <strong>PG Digital Academy</strong> provides instant digital access to downloadable and streamable educational content upon successful payment, <strong>all sales are generally final and non-refundable</strong> once course access is unlocked.</p><br>
+          <p><strong>Exceptions & Duplicate Payments:</strong></p>
+          <ul style="margin-left:18px; margin-top:6px;">
+            <li>If money is deducted twice due to a technical glitch, the duplicate amount will be refunded within <strong>5–7 working days</strong> to the original payment method.</li>
+            <li>If you face any issue accessing your course after payment, contact our support team within 48 hours with your Transaction ID / UTR for immediate manual activation.</li>
+          </ul>
+        `
+      },
+      contact: {
+        title: "Contact Us",
+        body: `
+          <p>Have questions about our courses, payments, or support? Reach out to us directly:</p><br>
+          <p><strong>Business Name:</strong> PG Digital Academy (Pankaj Gupta)</p>
+          <p><strong>Support Email:</strong> support@pgdigitalacademy.com</p>
+          <p><strong>Phone / WhatsApp:</strong> +91-9876543210</p>
+          <p><strong>Operating Address:</strong> Patna, Bihar, India</p>
+          <p><strong>Support Hours:</strong> Monday to Saturday, 10:00 AM – 7:00 PM IST</p>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      const page = LEGAL_PAGES[type];
+      if (!page) return;
+      document.getElementById("legalTitle").textContent = page.title;
+      document.getElementById("legalContent").innerHTML = page.body;
+      document.getElementById("legalModal").classList.add("open");
+    }
+
+  </script>
+</body>
+</html>
